@@ -1,0 +1,293 @@
+:root {
+  color-scheme: light;
+  font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  color: #292a29;
+  background: #efefed;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body.landing-page,
+body.placeholder-page {
+  min-width: 320px;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+}
+
+body.landing-page {
+  position: relative;
+  padding: 0;
+  background: #fff;
+}
+
+body.placeholder-page {
+  display: flex;
+  flex-direction: column;
+  padding: 0 clamp(1.25rem, 6vw, 5.5rem);
+}
+
+a {
+  color: inherit;
+}
+
+.site-header {
+  display: flex;
+  min-height: 5.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  border-bottom: 1px solid #d5d5d2;
+}
+
+.wordmark {
+  font-size: 1.05rem;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3.5vw, 2.75rem);
+}
+
+.main-nav a {
+  color: #575956;
+  font-size: 0.88rem;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible {
+  color: #111;
+}
+
+.home {
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-page .home {
+  position: absolute;
+  inset: 0;
+}
+
+.page-nav {
+  position: absolute;
+  z-index: 3;
+  top: clamp(1.25rem, 5vh, 3rem);
+  right: clamp(1rem, 3vw, 2rem);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.page-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1rem;
+  color: #292a29;
+  font-size: 0.86rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.page-link span {
+  color: #6d6f6b;
+  font-size: 0.8rem;
+}
+
+.page-link:hover,
+.page-link:focus-visible {
+  color: #000;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.page-link:hover span,
+.page-link:focus-visible span {
+  color: #000;
+}
+
+.page-link:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid #292a29;
+  outline-offset: 2px;
+}
+
+a.social-icon:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.group-portrait {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-aspect-ratio: 1 / 1), (min-aspect-ratio: 2 / 1) {
+  .group-portrait {
+    object-fit: contain;
+  }
+}
+
+.site-footer {
+  display: flex;
+  min-height: 4rem;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  border-top: 1px solid #d5d5d2;
+}
+
+.placeholder-page .home {
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.landing-page .social-links {
+  position: absolute;
+  z-index: 3;
+  bottom: clamp(1rem, 4vh, 2rem);
+  right: clamp(1rem, 3vw, 2rem);
+  gap: 0.65rem;
+}
+
+.social-icon {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  place-items: center;
+  border: 1px solid rgb(45 46 45 / 38%);
+  border-radius: 50%;
+  background: rgb(245 245 243 / 88%);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 12%);
+  color: #555753;
+  backdrop-filter: blur(8px);
+}
+
+a.social-icon {
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+a.social-icon:hover,
+a.social-icon:focus-visible {
+  transform: translateY(-2px);
+  background: #292a29;
+  color: #f7f7f5;
+}
+
+.social-placeholder {
+  color: #777975;
+  opacity: 0.6;
+}
+
+.social-icon svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+
+.social-icon svg rect,
+.social-icon svg circle:not(.icon-dot) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.social-icon svg .icon-dot {
+  fill: currentColor;
+}
+
+@media (max-width: 600px) {
+  body.placeholder-page {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .site-header {
+    min-height: 4.25rem;
+    height: 4.25rem;
+    gap: 0.5rem;
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .wordmark {
+    font-size: 0.82rem;
+  }
+
+  .main-nav {
+    gap: 0.65rem;
+  }
+
+  .main-nav a {
+    font-size: 0.7rem;
+  }
+
+  .site-footer {
+    min-height: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .page-nav {
+    top: 1rem;
+    gap: 0.3rem;
+  }
+
+  .page-link {
+    min-height: 2.5rem;
+    gap: 0.25rem;
+    padding: 0.55rem 0.7rem;
+    font-size: 0.74rem;
+  }
+
+  .landing-page .social-links {
+    bottom: 0.85rem;
+    right: 1rem;
+  }
+
+  .social-icon {
+    width: 2.35rem;
+    height: 2.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
